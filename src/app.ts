@@ -22,8 +22,8 @@ app.use((req, res, next) => {
   res.set({
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers':
-      'Access-Control-Allow-Headers, Content-Type, x-author, ngrok-skip-browser-warning',
-    'Access-Control-Allow-Methods': '*',
+      'x-test,x-author,ngrok-skip-browser-warning,Content-Type,Accept,Access-Control-Allow-Headers',
+    'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS',
   });
 
   if (req.method === 'OPTIONS') {
