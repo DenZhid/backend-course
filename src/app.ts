@@ -1,6 +1,7 @@
 import express from 'express';
 
 import { codeRouter } from './routes/code.js';
+import { decypherRouter } from './routes/decypher.js';
 import { fetchRouter } from './routes/fetch.js';
 import { hourRouter } from './routes/hour.js';
 import { idRouter } from './routes/id.js';
@@ -43,6 +44,7 @@ app.use(hourRouter);
 app.use(codeRouter);
 app.use(sha1Router);
 app.use(reqRouter);
+app.use(decypherRouter);
 
 app.use((_req, res) => {
   res.status(200).set('Content-Type', 'text/plain; charset=utf-8').send(getLogin());
