@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: "3001"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - app
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+    volumes:
+      - /etc/letsencrypt/:/etc/letsencrypt/
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    restart: unless-stopped

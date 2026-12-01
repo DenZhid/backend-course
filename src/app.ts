@@ -1,11 +1,53 @@
 import express from 'express';
 
-const app = express();
+import { codeRouter } from './routes/code.js';
+import { fetchRouter } from './routes/fetch.js';
+import { hourRouter } from './routes/hour.js';
+import { idRouter } from './routes/id.js';
+import { loginRouter } from './routes/login.js';
+import { promiseRouter } from './routes/promise.js';
+import { reqRouter } from './routes/req.js';
+import { result4Router } from './routes/result4.js';
+import { sha1Router } from './routes/sha1.js';
+import { size2jsonRouter } from './routes/size2json.js';
+import { zipperRouter } from './routes/zipper.js';
+import { getLogin } from './services/login.js';
 
-app.get('/health/', (_req, res) => {
-  res.status(200).json({ status: 'ok' });
+const app = express();
+const port = Number(process.env.PORT) || 3001;
+
+app.use((req, res, next) => {
+  res.set({
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers':
+      'Access-Control-Allow-Headers, Content-Type, x-author, ngrok-skip-browser-warning',
+    'Access-Control-Allow-Methods': '*',
+  });
+
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(204);
+    return;
+  }
+
+  next();
 });
 
-app.listen(config.port, () => {
-  console.log(`Server listening on http://localhost:${config.port}`);
+app.use(loginRouter);
+app.use(idRouter);
+app.use(zipperRouter);
+app.use(size2jsonRouter);
+app.use(promiseRouter);
+app.use(fetchRouter);
+app.use(result4Router);
+app.use(hourRouter);
+app.use(codeRouter);
+app.use(sha1Router);
+app.use(reqRouter);
+
+app.use((_req, res) => {
+  res.status(200).set('Content-Type', 'text/plain; charset=utf-8').send(getLogin());
+});
+
+app.listen(port, () => {
+  console.log(`Server listening on http://localhost:${port}`);
 });
